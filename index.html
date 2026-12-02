@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+     <!--Sound Effects-->
+  <audio id="sound-correct" src="assets/zapsplat_multimedia_game_sound_ping_correct_right_answer_tick_109650.mp3"></audio>
+  <audio id="sound-wrong" src="assets/zapsplat_multimedia_gameshow_buzzer_incorrect_buzz_006_91599.mp3"></audio>
+
+  <audio id="bg-music-1" src="assets/Popsicles - Whispers (freetouse.com).mp3"></audio>
+  <audio id="bg-music-2" src="assets/Popsicles - Without You (freetouse.com).mp3"></audio>
+  <audio id="bg-music-3" src="assets/Popsicles - Shadows (freetouse.com).mp3"></audio>
+  <audio id="bg-music-4" src="assets/Limujii - Sweet Talks (freetouse.com).mp3"></audio>
+
+        <!--Intro Overlay-->
+<div class="intro-overlay" id="introOverlay">
+    <div class="intro-content">
+        <h1 class="intro-title">Quiz Application</h1>
+        <span class="material-symbols-rounded intro-icon">quiz</span>
+        <p class="intro-text">Get Ready...</p>
+        <button id="enterQuizBtn">Tap to Continue</button>
+    </div>
+</div>
+
+<div class="offline-badge" id="offlineBadge">
+    <span class="material-symbols-rounded">wifi_off</span>
+    Offline Mode
+</div>
+
+<!--Quiz Container-->
+<div class="container">
+    <h2 class="con-title">Quiz Application</h2>
+    <p>Select a section</p>
+    <div class="section">
+  <button class="section-btn word-btn" data-target="word-section">
+    <span class="material-symbols-rounded section-icon">menu_book</span>
+    <div class="section-text">
+      <h3>Word Quiz</h3>
+      <p>Answer text-based questions</p>
+    </div>
+  </button>
+
+  <button class="section-btn image-btn" data-target="image-section">
+    <span class="material-symbols-rounded section-icon">photo_camera</span>
+    <div class="section-text">
+      <h3>Image Quiz</h3>
+      <p>Guess using images</p>
+    </div>
+  </button>
+</div>
+</div>
+
+<!--Word Quiz Section-->
+<div id="word-section" class="quiz-section" style="display: none;">
+    <!--Quiz Configuration Container-->
+    <div class="config-container">
+        <button title="Back"  class="back-btn"><img src="assets/left-arrow_10238821.png"></button>
+        <h2 class="config-title">Word Quiz Configuration</h2>
+
+        <div class="config-option">
+            <h4 class="option-title">Select Category</h4>
+            <div class="category-options">
+                <button class="category-option active" data-category="Science">
+                    <span class="material-symbols-rounded category-icon">science</span>
+                    Science</button>
+                <button class="category-option" data-category="Mathematics">
+                    <span class="material-symbols-rounded category-icon">calculate</span>
+                    Mathematics</button>
+                <button class="category-option" data-category="General Knowledge">
+                    <span class="material-symbols-rounded category-icon">menu_book</span>
+                    General Knowledge</button>
+                <button class="category-option" data-category="Geography">
+                    <span class="material-symbols-rounded category-icon">public</span>
+                    Geography</button>
+                <button class="category-option" data-category="Arts">
+                    <span class="material-symbols-rounded category-icon">palette</span>
+                    Arts</button>
+                <button class="category-option" data-category="Sports">
+                    <span class="material-symbols-rounded category-icon">sports_soccer</span>
+                    Sports</button>
+                <button class="category-option" data-category="Entertainment">
+                    <span class="material-symbols-rounded category-icon">movie</span>
+                    Entertainment</button>
+                <button class="category-option" data-category="Riddle">
+                    <span class="material-symbols-rounded category-icon">psychology</span>
+                    Riddle</button>
+            </div>
+        </div>
+
+        <div class="config-option">
+            <h4 class="option-title">No. Of Questions</h4>
+            <div class="question-options">
+                <button class="question-option active">5</button>
+                <button class="question-option">10</button>
+                <button class="question-option">15</button>
+                <button class="question-option">20</button>
+                <button class="question-option">25</button>
+            </div>
+        </div>
+
+        <button class="start-quiz-btn">Start Quiz</button>
+    </div>
+</div>
+
+    <!--Word Quiz Container-->
+    <div class="quiz-container" style="display: none;">
+        <header class="quiz-header">
+            <h2 class="quiz-title">Word Quiz</h2>
+            <div class="quiz-timer">
+                <span class="material-symbols-rounded">timer</span>
+                <p class="time-duration">15s</p>
+            </div>
+        </header>
+        <div class="progress-container">
+    <div class="progress-bar"></div>
+</div>
+
+        <div class="quiz-content">
+            <h1 class="question-text"></h1>
+            <ul class="answer-options"></ul>
+            <p class="answer-explanation" style="display:none; margin-top: 15px; font-style: italic;"></p>
+        </div>
+
+        <div class="lifelines">
+  <button class="lifeline-btn" id="lifeline-5050">
+    <span class="material-symbols-rounded">filter_2</span>
+    50-50
+  </button>
+  <button class="lifeline-btn" id="lifeline-hint">
+    <span class="material-symbols-rounded">lightbulb</span>
+    Hint
+  </button>
+  <button class="lifeline-btn" id="lifeline-time">
+    <span class="material-symbols-rounded">schedule</span>
+    Extra Time
+  </button>
+  <button class="lifeline-btn" id="lifeline-host">
+    <span class="material-symbols-rounded">support_agent</span>
+    Ask Host
+</button>
+
+</div>
+
+        <div class="quiz-footer">
+            <p class="question-status"></p>
+            <button class="next-question-btn">
+                Next
+                <span class="material-symbols-rounded">arrow_right_alt</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Quiz Section -->
+<div id="image-section" class="quiz-section" style="display:none;">
+  <div class="config-container">
+    <button class="back-btn">
+      <img src="assets/left-arrow_10238821.png">
+    </button>
+
+    <h2 class="config-title">Image Quiz Configuration</h2>
+    <div class="config-option">
+            <h4 class="option-title">Select Category</h4>
+            <div class="category-options">
+                <button class="category-option active" data-category="car-logo">
+                    <span class="material-symbols-rounded category-icon">directions_car</span>
+                    Car Logo</button>
+                <button class="category-option" data-category="food">
+                    <span class="material-symbols-rounded category-icon">restaurant</span>
+                    Foods $ Drinks Brand</button>
+                <button class="category-option" data-category="fashion">
+                    <span class="material-symbols-rounded category-icon">local_mall</span>
+                    Fashion Brand</button>
+                <button class="category-option" data-category="flag">
+                    <span class="material-symbols-rounded category-icon">flag</span>
+                    Flags</button>
+                <button class="category-option" data-category="club">
+                    <span class="material-symbols-rounded category-icon">shield</span>
+                    Clubs Logo</button>
+                <button class="category-option" data-category="landmark">
+                    <span class="material-symbols-rounded category-icon">location_city</span>
+                    Landmarks</button>
+                <button class="category-option" data-category="social">
+                    <span class="material-symbols-rounded category-icon">forum</span>
+                    Social/Tech Logo</button>
+                <button class="category-option" data-category="animal">
+                    <span class="material-symbols-rounded category-icon">pets</span>
+                    Animals</button>
+            </div>
+        </div>
+
+    <div class="config-option">
+      <h4 class="option-title">No. Of Questions</h4>
+      <div class="question-options">
+        <button class="question-option active">5</button>
+        <button class="question-option">10</button>
+        <button class="question-option">15</button>
+        <button class="question-option">20</button>
+        <button class="question-option">25</button>
+      </div>
+    </div>
+
+    <button class="start-image-quiz-btn">Start Image Quiz</button>
+  </div>
+</div>
+
+<!-- Image Quiz Container -->
+<div class="image-quiz-container" style="display:none;">
+  <header class="quiz-header">
+    <h2 class="quiz-title">Image Quiz</h2>
+    <div class="quiz-timer">
+      <span class="material-symbols-rounded">timer</span>
+      <p class="time-duration">15s</p>
+    </div>
+  </header>
+
+<div class="progress-container">
+    <div class="progress-bar"></div>
+</div>
+
+  <div class="quiz-content">
+    <div class="image-box">
+    <img class="quiz-image" src="" alt="Quiz Image">
+    </div>
+    <ul class="image-answer-options"></ul>
+    <p class="answer-explanation" style="display:none;"></p>
+  </div>
+  
+  <div class="lifelines">
+  <button class="lifeline-btn" id="img-lifeline-5050">
+    <span class="material-symbols-rounded">filter_2</span>
+    50-50
+  </button>
+  <button class="lifeline-btn" id="img-lifeline-hint">
+    <span class="material-symbols-rounded">lightbulb</span>
+    Hint
+  </button>
+  <button class="lifeline-btn" id="img-lifeline-time">
+    <span class="material-symbols-rounded">schedule</span>
+    Extra Time
+  </button>
+  <button class="lifeline-btn" id="img-lifeline-host">
+    <span class="material-symbols-rounded">support_agent</span>
+    Ask Host
+</button>
+</div>
+
+  <div class="quiz-footer">
+    <p class="question-status"></p>
+    <button class="next-image-question-btn">
+      Next
+      <span class="material-symbols-rounded">arrow_right_alt</span>
+    </button>
+  </div>
+</div>
+
+
+    <!--Result Container-->
+    <div class="result-container" style="display: none;">
+        <img src="assets/trophy-icon_11168015.png" class="result-img">
+        <h2 class="result-title">Quiz Completed</h2>
+        <p class="result-message"></p>
+            <button class="try-again-btn">Try Again</button>
+    </div>
+
+    <!--Host Message Box-->
+    <div id="host-message-box" class="host-container" style="display: none;">
+    <div class="host-content">
+        <div class="host-avatar">
+            <img src="assets/Gemini_Generated_Image_x6mgwgx6mgwgx6mg.png">
+        </div>
+        <div class="host-bubble">
+            <p id="host-text"></p>
+        </div>
+    </div>
+</div>
+    
+    <script src="javascript/question.js"></script>
+    <script src="javascript/image-question.js"></script>
+    <script src="javascript/script.js"></script>
+    <script src="javascript/image-quiz.js"></script>
+</body>
+</html>
